@@ -1,0 +1,73 @@
+{
+  "info": {
+    "name": "Practica 6 - Usuarios JAX-RS",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "usuarioId",
+      "value": "1"
+    }
+  ],
+  "item": [
+    {
+      "name": "1 - Alta usuario (POST)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombre\": \"Ana\",\n  \"apellido\": \"García\",\n  \"email\": \"ana@ejemplo.com\",\n  \"password\": \"abc123\",\n  \"activo\": true\n}"
+        },
+        "url": "{{baseUrl}}/api/usuarios"
+      }
+    },
+    {
+      "name": "2 - Listado (GET)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/usuarios"
+      }
+    },
+    {
+      "name": "3 - Consulta por id (GET)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/usuarios/{{usuarioId}}"
+      }
+    },
+    {
+      "name": "4 - Modificación (PUT)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombre\": \"Ana María\",\n  \"apellido\": \"García\",\n  \"email\": \"ana@ejemplo.com\",\n  \"password\": \"abc123\",\n  \"activo\": true\n}"
+        },
+        "url": "{{baseUrl}}/api/usuarios/{{usuarioId}}"
+      }
+    },
+    {
+      "name": "5 - Baja (DELETE)",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/usuarios/{{usuarioId}}"
+      }
+    }
+  ]
+}
